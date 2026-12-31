@@ -12,6 +12,11 @@ small{color:#c5e0dc}h2{margin:0;font-size:20px}
 svg{width:100%;display:block;font:12px system-ui;fill:#486166}
 p,footer{font-size:14px;color:#455e64}a,summary{color:#07685f}summary{cursor:pointer}
 
+.spr-charts{display:grid;gap:16px;margin:16px 0}
+.spr-charts article{min-width:0;margin:0}
+@media (min-width:800px){
+  .spr-charts{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
 .subhead{color:#455e64;font-size:14px}
 .fuel-key p{margin:4px 0}.fuel-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:8px 0}
 .fuel-key strong{display:block}
@@ -24,6 +29,7 @@ table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}td,th{
 <main><h1>U.S. Strategic Petroleum Reserve</h1>
 <section id="stats">Loading verified data…</section>
 <p id="stamp"></p>
+<div class="spr-charts">
 <article><h2>Reserve level</h2>Million barrels
 
 <svg id="reserve-chart" role="img" aria-label="Weekly reserve inventory and the 252.4 million barrel drawdown threshold."></svg>
@@ -31,6 +37,7 @@ table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}td,th{
 </article>
 <article><h2>Weekly change</h2>Million barrels · additions above zero, withdrawals below
 <svg id="change-chart" role="img" aria-label="Weekly reserve additions and withdrawals since January 2026. Exact values in table below."></svg></article>
+</div>
 <details><summary>Weekly data since January 2026 · million barrels</summary>
 <table><thead><tr><th>Week ending</th><th>Level</th><th>Change</th></tr></thead><tbody></tbody></table></details>
 <article>
