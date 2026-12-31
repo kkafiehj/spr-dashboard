@@ -18,11 +18,11 @@ jobs:
       - run: python3 -m unittest && node --check site/charts.js
       - run: python3 update.py
       - run: |
-          if ! git diff --quiet -- site/data.js; then
+          if ! git diff --quiet -- site/data.js site/fuel.js; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add site/data.js
-            git commit -m 'Refresh EIA weekly stocks'
+            git add site/data.js site/fuel.js
+            git commit -m 'Refresh EIA weekly dashboard data'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3

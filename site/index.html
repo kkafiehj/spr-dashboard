@@ -11,6 +11,13 @@ b{display:block;font-size:clamp(32px,5vw,54px);letter-spacing:-1px}
 small{color:#c5e0dc}h2{margin:0;font-size:20px}
 svg{width:100%;display:block;font:12px system-ui;fill:#486166}
 p,footer{font-size:14px;color:#455e64}a,summary{color:#07685f}summary{cursor:pointer}
+
+.subhead{color:#455e64;font-size:14px}
+.fuel-key p{margin:4px 0}.fuel-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:8px 0}
+.fuel-key strong{display:block}
+.swatch{display:inline-block;width:18px;vertical-align:middle;border-top:3px solid #08796c;margin-right:7px}
+.swatch.diesel{border-top:3px dashed #a14d26}
+.fuel-detail{margin-bottom:0}
 table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}td,th{padding:7px 0;border-bottom:1px solid #dee6e4}td:first-child,th:first-child{text-align:left}
 </style>
 <header>CLEARVIEW PRESS / WEEKLY INVENTORY</header>
@@ -18,11 +25,24 @@ table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}td,th{
 <section id="stats">Loading verified data…</section>
 <p id="stamp"></p>
 <article><h2>Reserve level</h2>Million barrels
-<svg role="img" aria-label="Weekly inventory since January 2026. Exact values in table below."></svg>
-<p>The 252.4 million barrel limit applies to drawdowns under <a href="https://uscode.house.gov/us/usc/t42/s6241/">42 USC § 6241(h)(2)</a>. Separate emergency authority under subsection (d) has different conditions.</p></article>
+
+<svg id="reserve-chart" role="img" aria-label="Weekly reserve inventory and the 252.4 million barrel drawdown threshold."></svg>
+<p class="subhead">The marked threshold applies to drawdowns under <a href="https://uscode.house.gov/us/usc/t42/s6241/">42 U.S.C. § 6241(h)(2)</a>.</p>
+</article>
 <article><h2>Weekly change</h2>Million barrels · additions above zero, withdrawals below
-<svg role="img" aria-label="Weekly net changes since January 2026. Exact values in table below."></svg></article>
+<svg id="change-chart" role="img" aria-label="Weekly reserve additions and withdrawals since January 2026. Exact values in table below."></svg></article>
 <details><summary>Weekly data since January 2026 · million barrels</summary>
-<table><thead><tr><th>Week ending</th><th>Level</th><th>Change</th></tr></thead><tbody></tbody></table></details></main>
-<footer>U.S. Energy Information Administration · <a href="https://ir.eia.gov/wpsr/psw01.2.csv">Latest report (CSV)</a> · <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCSSTUS1&amp;f=W">Series WCSSTUS1</a></footer>
-<script src="data.js"></script><script src="charts.js"></script></html>
+<table><thead><tr><th>Week ending</th><th>Level</th><th>Change</th></tr></thead><tbody></tbody></table></details>
+<article>
+<h2>Gasoline and diesel prices</h2>
+<div class="subhead">Weekly U.S. retail averages · dollars per gallon</div>
+<div class="fuel-key" id="fuel-key"></div>
+<svg id="fuel-chart" role="img" aria-label="Weekly U.S. gasoline and diesel prices since January 2026. Exact values in table below."></svg>
+<p class="subhead" id="fuel-date"></p>
+<details class="fuel-detail"><summary>Weekly fuel prices</summary>
+<table><thead><tr><th>Observation date</th><th>Gasoline</th><th>Diesel</th></tr></thead><tbody id="fuel-rows"></tbody></table></details>
+</article></main>
+<footer>U.S. Energy Information Administration · <a href="https://ir.eia.gov/wpsr/psw01.2.csv">Latest report (CSV)</a> · <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCSSTUS1&amp;f=W">Series WCSSTUS1</a> ·
+<a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&amp;n=PET&amp;s=EMM_EPMR_PTE_NUS_DPG">Gasoline prices</a> ·
+<a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&amp;n=PET&amp;s=EMD_EPD2D_PTE_NUS_DPG">Diesel prices</a></footer>
+<script src="data.js"></script><script src="fuel.js"></script><script src="charts.js"></script></html>
